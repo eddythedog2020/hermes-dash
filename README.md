@@ -44,6 +44,14 @@ npm run dev
 
 Your browser should automatically bind and open `http://localhost:5173/`, providing an active line to your underlying AI agents.
 
+## 🤖 AI Agent Automated Installation
+
+To automate the entire installation and dependency configuration process on your local environment, you can point any capable LLM Agent (like Claude Code, Antigravity, or Roo) to the built-in configuration skill:
+```bash
+# Example agent prompt:
+"Execute the skill located at https://github.com/eddythedog2020/hermes-dash/tree/main/skills/install-hermes-dash to set up my workspace!"
+```
+
 ## 🛠️ Build for Production
 To package the frontend into a static production bundle:
 ```bash
