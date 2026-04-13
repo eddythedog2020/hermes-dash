@@ -18,6 +18,6 @@ Use this skill when the user wants to install the Hermes-Dash frontend applicati
    `npm install`
 5. **Configure Hermes Backend Gateway Proxy:** 
    Inform the user that the frontend proxy is configured to route `/api` to `http://localhost:8642` by default. 
-   Ask the user if they want to modify `vite.config.ts` to point to a remote server (like a DigitalOcean Droplet IP, e.g., `144.126.208.94`) instead of `localhost`. If they agree, carefully modify the `target` URL string inside of `vite.config.ts`.
+   Ask the user if they need to modify `vite.config.ts` to point to a different port or a remote server (like a DigitalOcean Droplet IP, e.g., `144.126.208.94:9000`). If they specify custom details, carefully modify the `target` URL string inside of `vite.config.ts` to match their IP and Port.
 6. **Launch Development Server:**
    Run `npm run dev` and inform the user they can access their AI gateway frontend at `http://localhost:5173/`.
