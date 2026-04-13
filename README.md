@@ -1,73 +1,61 @@
-# React + TypeScript + Vite
+# Hermes-Dash
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Hermes-Dash is a modern, lightweight React frontend designed to interface with the **Hermes Agentic Gateway**. It provides a sleek, responsive workspace for managing AI-driven workflows, executing parallel sub-agents, handling local file generation, and installing external skills via the `skills.sh` registry.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Multi-Session Management**: Run and monitor multiple concurrent AI sessions seamlessly without UI locking.
+- **Agent Skill Store**: Browse, search, and dynamically install plugins and agent tools directly from the plugin marketplace.
+- **Robust Markdown Rendering**: Includes syntax highlighting, styled blocks, and vertically scalable data tables equipped with one-click raw Markdown copy capabilities.
+- **Smart Tool Interception**: Automatically enforces absolute path tracking when the AI agent saves local files, preventing lost outputs.
+- **Voice Input**: Integrated speech-to-text allowing hands-free command generation.
+- **Clean Architecture**: State management handled cleanly via `Zustand` with persistent local storage caching.
+- **Premium UI**: Built with `Tailwind v4`, `lucide-react` icons, and standard `prose` typography for high-quality visual aesthetics.
 
-## React Compiler
+## 🚀 Installation & Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Before running Hermes-Dash, ensure your Hermes backend gateway is running locally (default: `localhost:8642`).
 
-## Expanding the ESLint configuration
+### 1. Requirements
+Ensure you have the following installed:
+- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- `npm`
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 2. Clone the Repository
+```bash
+git clone https://github.com/eddythedog2020/hermes-dash.git
+cd hermes-dash
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 3. Install Dependencies
+```bash
+npm install
 ```
+
+### 4. Configure Background Gateway
+By default, the Vite configuration will automatically proxy any `/api` requests directly to `http://localhost:8642`. 
+It also securely injects the required `X-API-Key` headers for the Hermes framework during dev proxying, so no client-side keys are exposed.
+If your Hermes Gateway runs on a different port, modify the `vite.config.ts` proxy targets accordingly!
+
+### 5. Start Development Server
+```bash
+npm run dev
+```
+
+Your browser should automatically bind and open `http://localhost:5173/`, providing an active line to your underlying AI agents.
+
+## 🛠️ Build for Production
+To package the frontend into a static production bundle:
+```bash
+npm run build
+```
+The resulting optimized static assets will be located in the `/dist` directory.
+
+## 📦 Project Structure
+- `src/components/chat/` - Core interaction loops, message generation, input tracking, and formatting.
+- `src/components/store/` - Plugin/skill search marketplace, installation hooks, and configurations.
+- `src/api/hermes.ts` - Direct fetch integrations proxying to the Hermes application.
+- `src/store/` - Zustand global stores handling concurrent workspaces and UI themes seamlessly.
+
+## 📄 License
+This project is open-sourced under standard MIT protections. Feel free to fork, expand, and attach it to your own custom agentic frameworks.
